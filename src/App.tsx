@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
@@ -8,7 +8,7 @@ import Journey from './components/sections/Journey';
 import Skills from './components/sections/Skills';
 import Portfolio from './components/sections/Portfolio';
 import ProjectPage from './components/pages/ProjectPage';
-import PrintPage from './components/pages/PrintPage';
+import GraphicDesignPage from './components/pages/GraphicDesignPage';
 import ScrollToTop from './components/ui/ScrollToTop';
 import './styles/App.css';
 
@@ -46,6 +46,13 @@ function HomePage() {
   );
 }
 
+// Old links used /print/:id — send them to the new address so nothing breaks.
+// "replace" swaps the history entry, so the back button skips the old URL.
+function LegacyPrintRedirect() {
+  const { id } = useParams<{ id: string }>();
+  return <Navigate to={`/graphic-design/${id}`} replace />;
+}
+
 function App() {
   return (
     // HashRouter uses the URL hash for routing, e.g. /#/projects/pluggkompis.
@@ -58,7 +65,8 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects/:id" element={<ProjectPage />} />
-          <Route path="/print/:id" element={<PrintPage />} />
+          <Route path="/graphic-design/:id" element={<GraphicDesignPage />} />
+          <Route path="/print/:id" element={<LegacyPrintRedirect />} />
         </Routes>
       </main>
       <Footer />

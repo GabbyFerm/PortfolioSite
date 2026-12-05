@@ -1,39 +1,88 @@
 import type { UnifiedProject } from '../types';
+import { createImageLookup, toGallery } from '../utils/imageLookup';
 
 // ─── Image helpers ─────────────────────────────────────────────────────────────
-// One glob picks up every image across all project subfolders.
-// The ** wildcard means "any subfolder depth".
-const allImages = import.meta.glob<{ default: string }>(
-  '../assets/images/projects/**/*.{jpg,jpeg,png,svg,webp}',
-  { eager: true }
+// Vite needs the glob pattern written out here — it's replaced at build time.
+// The shared lookup logic lives in utils/imageLookup.ts.
+const BASE_PATH = '../assets/images/projects/';
+const { img, fromFolder, firstFrom } = createImageLookup(
+  import.meta.glob<{ default: string }>(
+    '../assets/images/projects/**/*.{jpg,jpeg,png,svg,webp,avif}',
+    { eager: true }
+  ),
+  BASE_PATH
 );
 
-// Get a single image by its path relative to the projects/ folder.
-// Use this when you know the exact filename.
-const img = (path: string): string => {
-  const key = `../assets/images/projects/${path}`;
-  return allImages[key]?.default ?? '';
-};
-
-// Get all images from a specific subfolder, sorted alphabetically.
-// Numbered prefixes like 01-home.jpg control display order.
-// Only picks up direct children — ignores nested subfolders.
-const fromFolder = (folderPath: string): string[] =>
-  Object.entries(allImages)
-    .filter(([key]) => {
-      const prefix = `../assets/images/projects/${folderPath}/`;
-      const rest = key.slice(prefix.length);
-      return key.startsWith(prefix) && !rest.includes('/');
-    })
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, mod]) => mod.default);
-
-// Get the first image from a folder — used for card thumbnails.
-// Put your preferred cover image first with a 01- prefix.
-const firstFrom = (folderPath: string): string => fromFolder(folderPath)[0] ?? '';
+// All images in a folder as gallery images, with numbered alt text.
+const gallery = (folderPath: string, label: string) => toGallery(fromFolder(folderPath), label);
 
 // ─── Projects ──────────────────────────────────────────────────────────────────
+// Latest work first.
 export const projects: UnifiedProject[] = [
+  {
+    id: 'matspar',
+    title: 'Matspår — Food & Symptom Diary',
+    cardImage: firstFrom('matspar/screen'),
+    imageAlt: 'Matspår login screen on a phone, with fruit photography and a purple login panel',
+    shortDescription:
+      'A mobile-first food and symptom diary for spotting patterns over time and bringing a clean PDF to the doctor — designed in Figma, built with Next.js and Supabase.',
+    about:
+      'Most food-tracking apps are built for counting calories or dieting. Matspår has a different job: making it easy to log every meal, every day — whether symptoms show up or not — so patterns and less obvious triggers can be spotted over time. I built it for a family member who needed exactly that, and since it is published publicly it is built to hold up for other users too. I designed the full design system and every screen in Figma first, with light and dark color tokens defined from the start, and then built the app myself as a mobile-first web app with Next.js and Supabase, deployed on Vercel. The interface is in Swedish since it is made for Swedish users but with all copy routed through a dictionary file so adding English later is a matter of adding a second file, not a rewrite. The MVP is complete and works end-to-end, from logging a meal on the phone to exporting a PDF for the doctor.',
+    tags: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Supabase',
+      'PostgreSQL',
+      'Row Level Security',
+      'Vercel',
+      'Custom CSS',
+      'Zod',
+      'Radix Dialog',
+      'Resend (transactional email)',
+      'react-pdf',
+      'Figma',
+    ],
+    features: [
+      'Designed the full design system and all screens in Figma before writing any code',
+      'Log meals by type — breakfast, lunch, dinner and snack — with ingredient and symptom tags, an optional dish name, and meal-level "possible trigger" tags for spotting patterns beyond known allergens',
+      'Search-first autocomplete for ingredients and symptoms, backed by unique normalized names in the database to prevent duplicates',
+      'Daily overview with a logging streak, meals this week and quick notes',
+      'History view to look back at meals and symptoms over time',
+      'PDF export of the diary to bring to doctor appointments',
+      'Real authentication from day one: email verification, password reset, and Row Level Security so each user can only ever see their own data',
+      'Account features: profile, change password, and a privacy-conscious account deletion flow — typed confirmation, forced data export first, and shared reference data (ingredients/symptoms other users rely on) preserved rather than deleted',
+      'One reusable Modal component with centered (desktop) and bottom-sheet (mobile) variants',
+      'Light and dark mode, mobile-first layouts that scale up to desktop',
+      'WCAG AA contrast in both themes and a deliberately small dependency list — no UI kit, no Tailwind',
+    ],
+    demo: 'https://matspar.frankferm.se',
+    demoLabel: 'Visit Live Site',
+    designGoals: [
+      'Make logging quick enough to keep up every single day, not just on bad days',
+      'A calm, grown-up visual tone — not childish, not clinical',
+      'Mobile-first, with a bottom tab bar on mobile and header navigation on desktop instead of a hamburger menu',
+      'Strong accessibility: WCAG AA contrast in both themes and usable with a screen reader',
+      'Colour-code tags by category, not per tag, so the palette stays fixed however many tags users add',
+    ],
+    designPhases: [
+      {
+        title: 'Design System',
+        description:
+          'Colour tokens for light and dark mode, Newsreader and Inter typography, and the components every screen is built from — buttons, cards, ingredient and symptom tags, form controls, the meal-type segmented control, tab bar, nav items, footer and the Modal in both of its variants. In code, each Figma component maps 1:1 to a React component with its own CSS Module.',
+        images: gallery('matspar/design-system', 'Matspår design system'),
+      },
+      {
+        title: 'Final UI',
+        description:
+          'High-fidelity screens for mobile and desktop: login and sign-up, the dashboard, logging a meal, history with date-range export, profile with account settings, and the shared content pages. Logging a meal is a full-screen page on mobile and a modal over the dashboard on desktop, since a back arrow is a mobile pattern without a good desktop equivalent.',
+        images: gallery('matspar/final-ui', 'Matspår final UI'),
+      },
+    ],
+    screenshots: gallery('matspar/screen', 'Matspår live screenshot'),
+    designReflection:
+      'Designing for one real person I know kept every decision grounded: if a step felt like a chore, it would not get used. Building the design system first meant the build went fast, because most screens were already made of finished parts. It also showed me how much of good UX is removing things — fewer fields, fewer taps, and only the information that is useful at a doctor’s appointment. Working with real health data also made privacy a design problem, not just a legal checkbox — account deletion needed to let someone leave cleanly without silently breaking shared data other users depend on.',
+  },
   {
     id: 'fibervault',
     title: 'FiberVault — Yarn Stash Design System',
@@ -62,13 +111,13 @@ export const projects: UnifiedProject[] = [
         title: 'Design System',
         description:
           'Foundational colour palette, typography (Fraunces and Geist Sans pairing), and a full component library covering buttons, inputs, cards, tags, avatars, and navigation — built first so every subsequent screen could draw from shared, locked tokens rather than one-off styling.',
-        images: fromFolder('fibervault/design-system'),
+        images: gallery('fibervault/design-system', 'FiberVault design system'),
       },
       {
         title: 'Final UI',
         description:
           'High-fidelity desktop and mobile screens for the full app — landing page, dashboard, stash and project management, yarn and project detail views, and the social feed — each built from the shared component library to keep the brand consistent across every surface.',
-        images: fromFolder('fibervault/final-ui'),
+        images: gallery('fibervault/final-ui', 'FiberVault final UI'),
       },
     ],
     designReflection:
@@ -93,7 +142,7 @@ export const projects: UnifiedProject[] = [
     ],
     github: 'https://github.com/GabbyFerm/family-budget-bloom-DEMO',
     demo: 'https://family-budget-bloom-demo.vercel.app/',
-    screenshots: fromFolder('family-budget-bloom'),
+    screenshots: gallery('family-budget-bloom', 'Family Budget Bloom screenshot'),
   },
   {
     id: 'thesis',
@@ -158,28 +207,28 @@ export const projects: UnifiedProject[] = [
         title: 'Wireframes',
         description:
           'Low-fidelity wireframes mapping out the core screens before any visual decisions were made. The focus was on structure, hierarchy, and making sure the layout worked for all three user roles.',
-        images: fromFolder('pluggkompis/wireframes'),
+        images: gallery('pluggkompis/wireframes', 'PluggKompis wireframe'),
       },
       {
         title: 'User Journey & Site Map',
         description:
           'Mapping how each role — student, volunteer, and coordinator — moves through the platform. The site map established the information architecture before any screens were designed.',
-        images: fromFolder('pluggkompis/user-journey'),
+        images: gallery('pluggkompis/user-journey', 'PluggKompis user journey and site map'),
       },
       {
         title: 'Design System',
         description:
           'A shared component library covering typography, colour tokens, buttons, form elements, and cards. Building this first meant every screen stayed visually consistent regardless of which role was using it.',
-        images: fromFolder('pluggkompis/design-system'),
+        images: gallery('pluggkompis/design-system', 'PluggKompis design system'),
       },
       {
         title: 'Final UI',
         description:
           'High-fidelity screens for all three user roles, designed in Figma and handed off to the development team. Every screen was designed mobile-first and reviewed against the design system before implementation.',
-        images: fromFolder('pluggkompis/final-ui'),
+        images: gallery('pluggkompis/final-ui', 'PluggKompis final UI'),
       },
     ],
-    screenshots: fromFolder('pluggkompis/screen'),
+    screenshots: gallery('pluggkompis/screen', 'PluggKompis live screenshot'),
     designReflection:
       'Designing and building the same product gave me a rare perspective — I could make design decisions knowing exactly how they would be implemented, and catch frontend complexity early. Working with Mohanad also taught me a lot about clear handoff and communication within a team. The division of ownership that emerged naturally — me on design and frontend, him on backend architecture — meant we could both go deep rather than spreading thin.',
   },
@@ -232,16 +281,16 @@ export const projects: UnifiedProject[] = [
       // {
       //   title: 'Wireframes',
       //   description: '...',
-      //   images: fromFolder('stitchtrack/wireframes'),
+      //   images: gallery('stitchtrack/wireframes', 'StitchTrack wireframe'),
       // },
       {
         title: 'Final UI',
         description:
           'High-fidelity screens designed in Figma for both light and dark mode. The colour tokens were built for theming from day one — both modes were designed in parallel so the design system stays consistent in either context.',
-        images: fromFolder('stitchtrack/final-ui'),
+        images: gallery('stitchtrack/final-ui', 'StitchTrack final UI'),
       },
     ],
-    screenshots: fromFolder('stitchtrack/screen'),
+    screenshots: gallery('stitchtrack/screen', 'StitchTrack live screenshot'),
     designReflection:
       'Designing something for yourself is both easier and harder than designing for a client. I had total freedom but also had to consciously separate "what I want" from "what a user needs". The two-week closed test phase was genuinely valuable — real users revealed things I had completely missed, including that tap targets needed to be larger and that the session dashboard needed more granular time filtering than I originally planned.',
   },
@@ -283,7 +332,7 @@ export const projects: UnifiedProject[] = [
     ],
     github: 'https://github.com/GabbyFerm/Savory-Backend',
     demo: 'https://savory-frontend.vercel.app',
-    screenshots: fromFolder('savory'),
+    screenshots: gallery('savory', 'Savory screenshot'),
   },
   {
     id: 'dojo',
@@ -317,10 +366,10 @@ export const projects: UnifiedProject[] = [
         title: 'Final UI',
         description:
           'UI designs created in Figma covering the landing page, course browsing, events, and the student dashboard. Designed mobile-first and reviewed with the development team before implementation.',
-        images: fromFolder('dojo/final-ui'),
+        images: gallery('dojo/final-ui', 'Dojo final UI'),
       },
     ],
-    screenshots: fromFolder('dojo/screen'),
+    screenshots: gallery('dojo/screen', 'Dojo live screenshot'),
     designReflection:
       'This project taught me how to design within real technical constraints. Because I was also part of the development team, I saw firsthand how design decisions affect implementation complexity. I became much more intentional about spacing systems and component reuse as a result.',
   },
