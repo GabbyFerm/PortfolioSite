@@ -1,6 +1,7 @@
 import Section from '../layout/Section';
 import Squiggle from '../ui/Squiggle';
-import { HiWrench, HiPaintBrush, HiSparkles } from 'react-icons/hi2';
+import { HiSparkles } from 'react-icons/hi2';
+import { experiences } from '../../data/experienceData';
 
 export default function Journey() {
   return (
@@ -13,24 +14,28 @@ export default function Journey() {
             <Squiggle delay={0.2} />
           </div>
           <p>
-            I finished my .NET development studies at NBI Handelsakademin in June 2026 and am
-            actively looking for my next role — in development, graphic design, UI/UX design, or
-            somewhere in between.
+            My path hasn't exactly been a straight one — and I think that's one of its strengths.
           </p>
           <p>
-            My path has been anything but straight: ten years as a freelance graphic designer, then
-            workwear retail and department leadership, and now a full pivot into tech. Each step has
-            taught me something valuable: attention to detail, problem-solving under pressure, and
-            how to communicate effectively with different stakeholders.
+            I spent more than ten years working with graphic design, creating everything from visual
+            identities and websites to print materials and album artwork. Later, my work took me
+            into B2B retail and customer service, where understanding people's needs, communicating
+            clearly, and finding practical solutions became part of everyday life.
           </p>
           <p>
-            That mix is what I bring to the table. I think about structure and aesthetics at the
-            same time. Whether it's a brand identity, a UI, or a codebase — I care about the
-            details, the consistency, and how it feels to the person on the other end.
+            Somewhere along the way, curiosity pulled me toward development. In June 2026, I
+            graduated in .NET development from NBI Handelsakademin, adding another set of tools to
+            my creative toolbox.
           </p>
           <p>
-            What drives me? Building things where great design and solid code go hand in hand. I'm
-            looking for a team that values both.
+            Today, I bring those worlds together. I think about visuals and structure, but also
+            about the person on the other end. Whether I'm working on a brand, an interface, a
+            digital product, or solving a customer's problem, I care about understanding the need
+            first and making the end result thoughtful, useful, and well put together.
+          </p>
+          <p>
+            I don't really see design, technology, and people as separate things. That's probably
+            why I enjoy working somewhere in the overlap.
           </p>
         </div>
 
@@ -41,24 +46,35 @@ export default function Journey() {
             <Squiggle delay={0.4} />
           </div>
           <p>
-            I'm a curious, service-minded problem solver who loves to build things that matter.
-            Whether it's designing, coding, crocheting, or hunting for the perfect color palette — I
-            approach everything with the same enthusiasm and attention to detail.
+            I'm curious by nature and happiest when I'm creating, figuring something out, or
+            learning something new. That might mean refining a layout, getting lost in a Figma file,
+            solving a problem in code, finding exactly the right colour combination — or starting
+            yet another craft project at home.
           </p>
           <p>
-            My strengths? Seeing both the big picture and the small details. I enjoy combining
-            strategy with creativity to craft smart solutions, whether for code, design, or people.
-            I'm comfortable taking initiative, asking questions, and working collaboratively to
-            achieve the best results.
+            I tend to notice both the bigger picture and the tiny details, and I'm usually the
+            person asking questions until things make sense. Years of working with customers have
+            also taught me that a good solution starts with listening, not assuming.
           </p>
           <p>
-            I bring energy to teams, stay organized under pressure, and genuinely enjoy the process
-            of learning and growing. My background in customer service has made me especially good
-            at understanding user needs and translating them into practical solutions.
+            I enjoy collaborative environments where ideas can bounce around, people help each
+            other, and there's room to be both thoughtful and curious.
           </p>
-          <p>
-            I value clear communication, structured workflows, and workplaces that encourage both
-            creativity and technical excellence.
+
+          {/* Known For — sits under Who I Am to balance the taller My Journey column */}
+          <div className="known-for">
+            <h3>
+              <HiSparkles className="experience-icon" aria-hidden="true" />
+              Known for
+            </h3>
+            <p>
+              Curiosity, creative problem-solving, a slight colour obsession, asking a lot of
+              questions, and not giving up until things make sense.
+            </p>
+          </div>
+          <p className="journey-closing">
+            Give me something to create, something to figure out, or something new to learn, and I'm
+            usually pretty happy.
           </p>
         </div>
 
@@ -71,121 +87,23 @@ export default function Journey() {
 
           {/* Two-column grid for experience items on desktop */}
           <div className="experience-items-grid">
-            {/* Code4Value LIA */}
-            <div className="experience-item">
-              <h3>
-                <HiWrench className="experience-icon" />
-                Code4Value, Jonsered
-              </h3>
-              <p>
-                <strong>Full-Stack & UX Developer (LIA Internship)</strong>
-                March - June 2026
-              </p>
-              <ul className="experience-list">
-                <li>
-                  Contributed to multiple client projects from the ground up — writing code that
-                  shipped to real production environments
-                </li>
-                <li>
-                  Built a C# background worker processing assignments from an Azure queue, executing
-                  jobs in a Docker cluster and reporting results back to a Supabase database
-                </li>
-                <li>
-                  Integrated third-party APIs into client-facing applications, working directly with
-                  external services and data flows
-                </li>
-                <li>
-                  Worked on UI development and enhancement across all projects — from initial
-                  implementation to iterative improvements based on client feedback
-                </li>
-                <li>
-                  Worked as part of a three-person development team, meeting with clients,
-                  representing the team, and integrating AI tools meaningfully into daily
-                  development workflow
-                </li>
-              </ul>
-            </div>
-
-            {/* InFiNetCode LIA */}
-            <div className="experience-item">
-              <h3>
-                <HiWrench className="experience-icon" />
-                InFiNetCode AB, Göteborg
-              </h3>
-              <p>
-                <strong>Full-Stack & UI Developer (LIA Internship)</strong>
-                September - November 2025
-              </p>
-              <ul className="experience-list">
-                <li>
-                  Contributed to the Dojo learning platform built on Clean Architecture using
-                  ASP.NET Core, EF Core, C#, React, TypeScript, and Next.js
-                </li>
-                <li>
-                  Took end-to-end ownership of the student dashboard — from Figma design through to
-                  backend integration and deployment
-                </li>
-                <li>
-                  Implemented authentication flows (GitHub, Google, Identity), RBAC, refresh tokens,
-                  and third-party API integrations
-                </li>
-                <li>
-                  Integrated Stripe's payment solution and collaborated on UI component development
-                  and visual decisions
-                </li>
-                <li>
-                  Applied design thinking in a technical environment — translating Figma prototypes
-                  into responsive, component-based frontend code
-                </li>
-              </ul>
-            </div>
-
-            {/* Mercus Workwear */}
-            <div className="experience-item">
-              <h3>
-                <HiWrench className="experience-icon" />
-                Mercus Workwear, Göteborg
-              </h3>
-              <p>
-                <strong>Sales Advisor & Department Lead</strong>
-                2017 - Present
-              </p>
-              <ul className="experience-list">
-                <li>Customer consulting for workwear, PPE, and branded products</li>
-                <li>Department responsibility (shoes, decals, PPE)</li>
-                <li>Invoice management, quoting, and supplier relationships</li>
-                <li>Temp Store Manager (2022–2023): Led daily operations and team</li>
-              </ul>
-            </div>
-
-            {/* GF Design */}
-            <div className="experience-item">
-              <h3>
-                <HiPaintBrush className="experience-icon" />
-                GF Design
-              </h3>
-              <p>
-                <strong>Freelance Graphic Designer</strong>
-                2006 - 2016
-              </p>
-              <ul className="experience-list">
-                <li>Developed brand identities, logos, and websites</li>
-                <li>Focused on user experience and visual communication</li>
-                <li>Produced print materials with high precision</li>
-              </ul>
-            </div>
-
-            {/* Known For */}
-            <div className="experience-item">
-              <h3>
-                <HiSparkles className="experience-icon" />
-                Known for
-              </h3>
-              <p>
-                Strong communication, customer service excellence, problem-solving mindset, and
-                always staying one step ahead to deliver exceptional results.
-              </p>
-            </div>
+            {experiences.map(({ company, role, period, icon: Icon, highlights }) => (
+              <div key={company} className="experience-item">
+                <h3>
+                  <Icon className="experience-icon" aria-hidden="true" />
+                  {company}
+                </h3>
+                <p>
+                  <strong>{role}</strong>
+                  {period}
+                </p>
+                <ul className="experience-list">
+                  {highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>

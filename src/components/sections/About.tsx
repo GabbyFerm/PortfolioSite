@@ -1,9 +1,6 @@
 import { useTheme } from '../../hooks/useTheme';
 
-import meImg from '../../assets/images/personal/me.jpg';
-import monstersImg from '../../assets/images/personal/monsters.jpg';
-import totoroImg from '../../assets/images/personal/totoro.jpg';
-import lunisImg from '../../assets/images/personal/lunis.jpg';
+import portraitImg from '../../assets/images/personal/portrait.webp';
 
 // Background images
 import bgDark from '../../assets/images/backgrounds/bg-image.jpg';
@@ -31,13 +28,14 @@ export default function About() {
                 I'm a designer, developer, crazy cat person and creation lover.
               </p>
               <p className="lead">
-                I enjoy making things — whether that's with code, yarn, a paintbrush, or pixels. I
-                believe the best ideas come from combining creativity and curiosity. I recently
-                graduated and I'm looking for a team where design thinking and solid code go hand in
-                hand.
+                I enjoy making things — whether that's with pixels, code, yarn, or a paintbrush.
+                Design has always been at the heart of what I do, but I'm just as curious about what
+                happens behind the screen. I love exploring how visual thinking, technology, and a
+                good understanding of people come together to make things that are useful,
+                thoughtful, and nice to look at.
               </p>
               <p className="lead">
-                Also: I'm a lifelong Star Wars nerd and yes — the hair style probably won't be the
+                Also: I'm a lifelong Star Wars nerd and yes — the hairstyle probably won't be the
                 same next time you meet me...
               </p>
               <a
@@ -50,13 +48,14 @@ export default function About() {
               </a>
             </div>
 
-            {/* Personal images grid - 2x2 rounded images */}
-            <div className="about-images">
-              <img src={meImg} alt="Gabriella" />
-              <img src={monstersImg} alt="Handmade crochet monsters" />
-              <img src={totoroImg} alt="Crochet Totoro character" />
-              <img src={lunisImg} alt="Gabriella's cat Lunis" />
-            </div>
+            {/* Illustration — one picture that tells the same story as the text */}
+            <img
+              className="about-illustration"
+              src={portraitImg}
+              alt="Illustration of Gabby with curly hair and pink glasses, daydreaming at her desk. A cat sleeps next to her laptop, surrounded by knitting, a basket of yarn, paintbrushes, a sketchbook with a rocket doodle, and a small poster of a ringed planet."
+              width={1000}
+              height={987}
+            />
           </div>
         </div>
       </div>

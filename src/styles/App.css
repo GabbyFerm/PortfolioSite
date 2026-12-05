@@ -569,30 +569,17 @@ body.dark-mode .about-overlay {
   margin-top: var(--spacing-md);
 }
 
-/* Image grid - 2x2, centered on mobile */
-.about-images {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  max-width: 240px;
-  margin: var(--spacing-lg) auto 0;
-}
-
-.about-images img {
+/* Hero illustration — centered under the text on mobile.
+   height: auto + the width/height attributes in the HTML let the browser
+   reserve the right space before the image loads (no layout jump). */
+.about-illustration {
+  display: block;
   width: 100%;
-  height: 110px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  transition:
-    transform var(--transition-normal),
-    border-color var(--transition-normal);
-}
-
-.about-images img:hover {
-  transform: scale(1.05);
-  border-color: rgba(255, 255, 255, 0.7);
+  max-width: 340px;
+  height: auto;
+  margin: var(--spacing-md) auto 0;
+  /* The soft shadow is baked into the image (made in Affinity),
+     so no CSS filter here — two shadows would stack. */
 }
 
 /* Tablet - side by side */
@@ -622,14 +609,10 @@ body.dark-mode .about-overlay {
     font-size: clamp(1.125rem, 2.5vw, 1.375rem);
   }
 
-  .about-images {
-    flex: 0 0 260px;
-    max-width: 260px;
-    margin: 0; /* Right side on desktop */
-  }
-
-  .about-images img {
-    height: 120px;
+  .about-illustration {
+    flex: 0 1 360px;
+    max-width: 360px;
+    margin: 0; /* Right side of the text */
   }
 }
 
@@ -649,13 +632,9 @@ body.dark-mode .about-overlay {
     margin-bottom: var(--spacing-md);
   }
 
-  .about-images {
-    flex: 0 0 280px;
-    max-width: 280px;
-  }
-
-  .about-images img {
-    height: 130px;
+  .about-illustration {
+    flex-basis: 520px;
+    max-width: 520px;
   }
 }
 
@@ -709,6 +688,38 @@ body.dark-mode .about-overlay {
     gap: var(--spacing-lg);
     margin-top: var(--spacing-md);
   }
+}
+
+/* Known For — a small personal callout inside Who I Am.
+   Own class instead of .experience-item, since it isn't a job
+   and needs more air and bigger text than the job entries. */
+.known-for {
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.known-for h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.journey-block .known-for p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+
+/* Closing line at the end of Who I Am — italic and a little quieter */
+.journey-block .journey-closing {
+  font-style: italic;
+  color: var(--color-text-secondary);
 }
 
 /* Experience Items */
@@ -922,6 +933,11 @@ body.dark-mode .skill-icon {
   max-width: 900px;
 }
 
+/* Space between the groups (Web Design, Graphic Design, Logos) */
+.portfolio-group + .portfolio-group {
+  margin-top: var(--spacing-lg);
+}
+
 /* Portfolio Grid - Mobile first */
 .portfolio-grid {
   display: grid;
@@ -992,6 +1008,7 @@ body.dark-mode .skill-icon {
 .portfolio-card-image img {
   width: 100%;
   height: 100%;
+  object-fit: cover; /* fill the frame without stretching — was an inline style before */
   display: block;
   transition: transform var(--transition-normal);
 }
@@ -1038,7 +1055,7 @@ body.dark-mode .skill-icon {
   margin-top: auto;
 }
 
-/* Year label — appears on print cards and print page header */
+/* Year label — appears on graphic design cards and page headers */
 .portfolio-card-year {
   font-size: 0.8rem;
   color: var(--color-text-muted);
@@ -1565,75 +1582,158 @@ body.dark-mode .project-back-btn:hover {
   border-top: 1px solid var(--color-border);
 }
 
-.project-phase-title {
-  font-size: clamp(1.1rem, 3vw, 1.4rem);
-  color: var(--color-text-primary);
-  margin-bottom: var(--spacing-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
 .project-phase-description {
   color: var(--color-text-secondary);
   max-width: 720px;
   margin-bottom: var(--spacing-md);
 }
 
-/* Image grid — 2 columns mobile, 3 on tablet, 4 on desktop */
-.phase-image-grid {
+/* ─── Image Gallery (components/ui/ImageGallery.tsx) ─────────────── */
+
+/* Shared list reset for both layouts */
+.image-gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
+/* 'grid' layout — many small thumbnails: 2 / 3 / 4 columns */
+.image-gallery--grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
 @media (min-width: 768px) {
-  .phase-image-grid {
+  .image-gallery--grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
   }
 }
 
 @media (min-width: 1024px) {
-  .phase-image-grid {
+  .image-gallery--grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 1.25rem;
   }
 }
 
+/* 'wide' layout — fewer, larger images: 1 column on mobile, 2 from tablet */
+.image-gallery--wide {
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .image-gallery--wide {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* An odd image out at the end gets the full width instead of half.
+     Covers a single image, and e.g. 2 small + 1 large below.
+     :last-child:nth-child(odd) = "the last item, if it is item 1, 3, 5..." */
+  .image-gallery--wide .image-gallery-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Each image is a button that opens the lightbox */
-.phase-image-btn {
+/* Square corners and no shadow — on hover and keyboard focus the thin
+   border turns pink instead, so it's clear the image can be opened */
+.image-gallery-btn {
   display: block;
   width: 100%;
   padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
   background: var(--color-bg-2);
-  transition:
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
-.phase-image-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+.image-gallery-btn:hover,
+.image-gallery-btn:focus-visible {
+  border-color: var(--color-accent-pink);
 }
 
-.phase-image-btn img {
+.image-gallery-btn img {
   width: 100%;
-  height: 160px;
-  object-fit: cover;
   display: block;
+  object-fit: cover;
+}
+
+/* Grid thumbnails — fixed height so the rows line up */
+.image-gallery--grid .image-gallery-btn img {
+  height: 160px;
 }
 
 @media (min-width: 768px) {
-  .phase-image-btn img {
+  .image-gallery--grid .image-gallery-btn img {
     height: 200px;
   }
+}
+
+/* Wide images keep their own shape, but very tall ones (like a full
+   landing page) are cut off and show the top — click to see all of it */
+.image-gallery--wide .image-gallery-btn img {
+  height: auto;
+  max-height: 36rem;
+  object-position: top;
+}
+
+.image-gallery-caption {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+}
+
+/* ─── Graphic Design Page ────────────────────────────────────────── */
+
+.graphic-hero {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Facts list — label on top, value below, in a simple row of columns */
+.project-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: 0 0 var(--spacing-lg);
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .project-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-fact dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.project-fact dd {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-primary);
+}
+
+.project-footnote {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-lg);
 }
 
 /* Not found state */
