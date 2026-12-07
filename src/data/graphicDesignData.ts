@@ -23,10 +23,10 @@ const image = (path: string, alt: string, caption?: string): GalleryImage => ({
 // ─── Projects ──────────────────────────────────────────────────────────────────
 // Latest work first.
 export const graphicProjects: GraphicProject[] = [
-  // ── Lina & Gabby re:DESIGN ─────────────────────────────────────────────────
+  // ── Lina & Gabby re:DESIGN & fluff ─────────────────────────────────────────────
   {
     id: 'lina-gabby-redesign',
-    title: 'Lina & Gabby re:DESIGN',
+    title: 'Lina & Gabby re:DESIGN & fluff',
     cardImage: img('lina-gabby/01-hero-skyltfonster'),
     imageAlt: 'Shop window with the Lina & Gabby logo and refurbished furniture behind the glass',
     shortDescription:
@@ -38,7 +38,7 @@ export const graphicProjects: GraphicProject[] = [
       'The shop window with a frosted ampersand.'
     ),
     intro: [
-      'Lina & Gabby re:DESIGN is a small shop with a workshop in the back room. Second-hand solid-wood furniture is sanded, painted and stained by hand, then sold next to yarn, decor and small finds the two owners love.',
+      'Lina & Gabby re:DESIGN & fluff is a small shop with a workshop in the back room. Second-hand solid-wood furniture is sanded, painted and stained by hand, then sold next to yarn, decor and small finds the two owners love.',
       'I built the brand from brief to finished touchpoints to show how one identity carries across every format — from a business card to a shop window.',
     ],
     facts: [
@@ -59,6 +59,7 @@ export const graphicProjects: GraphicProject[] = [
           'The shop buys well-made furniture cheaply at flea markets and from private sellers, refurbishes it in the back room, and sells it at a fair mid-range price. The customer is 28–45, lives in or around Gothenburg, and wants a home with character without paying designer prices.',
           'The challenge: a shop full of one-off furniture and colourful yarn is already visually busy. The brand had to feel warm and personal, show the craft behind every piece, and still step back so the products could speak.',
           'The key idea: “re:” reads like a reply in an email thread. Every piece is a reply to its previous life — re: Mormors byrå (re: Grandma’s dresser). That one device runs through product names, social posts and the website.',
+          'The name: re:DESIGN & fluff covers both halves of the shop. The uppercase DESIGN stands for the precise craft in the workshop; the lowercase fluff is the softer, personal side out front — yarn, decor and small finds.',
         ],
       },
       {
@@ -72,7 +73,7 @@ export const graphicProjects: GraphicProject[] = [
         images: [
           image(
             'lina-gabby/02-logotyp',
-            'Lina & Gabby logo in dark brown brush script over a light green ampersand, with re:DESIGN below.',
+            'Lina & Gabby logo in dark brown brush script over a light green ampersand, with re:DESIGN & fluff below.',
             'The final logo: brush script over a sage ampersand.'
           ),
         ],
@@ -148,20 +149,20 @@ export const graphicProjects: GraphicProject[] = [
         title: 'Signage: The Shop Window',
         paragraphs: [
           'The window is where the logo is biggest, and vinyl on glass brings real constraints: limited colours, reflections, and a view from both sides. I tested three builds — two-colour vinyl, one-colour white, and a frosted ampersand with a solid script.',
-          'The frosted version won. It feels the most crafted, lets daylight into the shop, and keeps the script readable from the street. It sits at roughly eye height so it doesn’t cover the furniture display behind it.',
+          'The frosted version won. It feels the most crafted, lets daylight into the shop, and keeps the script readable from the street. It sits at roughly eye height so it doesn’t cover the furniture display behind it, with the categories Möbler · Garn · Inredning (Furniture · Yarn · Decor) and opening hours below.',
         ],
         layout: 'wide',
         images: [
           // The two discarded builds sit side by side, the winner spans the full width below
           image(
-            'lina-gabby/05a-skyltfonster-tvafargad',
-            'Shop window with the logo in two-colour vinyl: linen script over a light sage ampersand.',
-            'Set aside: two-colour vinyl.'
+            'lina-gabby/05a-utforskat-skyltfonster-tvafargad',
+            'Shop window with the logo in linen vinyl and a light sage ampersand.',
+            'Explored: two-colour vinyl, linen script with a light sage ampersand.'
           ),
           image(
-            'lina-gabby/05b-skyltfonster-vit',
-            'Shop window with the whole logo in one-colour white vinyl.',
-            'Set aside: one-colour white.'
+            'lina-gabby/05b-utforskat-skyltfonster-vit',
+            'Shop window with the logo in solid white vinyl.',
+            'Explored: one-colour white vinyl, knocked out where the script meets the ampersand.'
           ),
           // Same image as the hero — repeated here so the comparison is complete
           image(
@@ -174,8 +175,9 @@ export const graphicProjects: GraphicProject[] = [
       {
         title: 'Web: Landing Page',
         paragraphs: [
-          'If the shop sits outside the city centre, it becomes somewhere people travel to rather than walk past — so the website has to do more of the work. The page follows the visit: who we are, how the workshop works, what’s in the shop right now, and how to find us.',
-          'Product cards carry a “re:” title and a before/after toggle, so every piece shows its transformation. On mobile they sit in a horizontal scroll row with the next card peeking in. The design is made to be built with Next.js and custom CSS, without a UI library.',
+          'If the shop sits outside the city centre, it becomes somewhere people travel to rather than walk past — so the website has to do more of the work. The page follows the visit: who we are, how the workshop works, what’s in the shop right now, the “fluff”, and how to find us.',
+          'Product cards carry a “re:” title and a before/after toggle, so every piece shows its transformation. On mobile they sit in a horizontal scroll row with the next card peeking in.',
+          'At the top of the page the header shows the full logo with its tagline; on scroll it shrinks to a compact sticky header with the logo alone. The design is made to be built with Next.js and custom CSS, without a UI library.',
         ],
         layout: 'wide',
         images: [
@@ -188,6 +190,12 @@ export const graphicProjects: GraphicProject[] = [
             'lina-gabby/13-landningssida-mobil',
             'Mobile version of the landing page.',
             'Landing page, mobile, with product cards in a scroll row.'
+          ),
+          // Slim and wide — as the odd one out it gets the full width below the two pages
+          image(
+            'lina-gabby/12b-landningssida-dator-sticky',
+            'Slim website header with the logo and navigation links.',
+            'Sticky header on scroll: compact, logo without tagline.'
           ),
         ],
       },
