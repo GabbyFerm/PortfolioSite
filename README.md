@@ -156,7 +156,6 @@ portfolio/
 Full-stack platform connecting students with free homework help across Sweden
 
 - **Tech**: ASP.NET Core, React, TypeScript, Clean Architecture, Azure
-- **Live Demo**: [pluggkompis-client.vercel.app](https://pluggkompis-client.vercel.app)
 
 ### StitchTrack - Mobile Row Counter App
 
