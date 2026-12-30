@@ -1,0 +1,55 @@
+name: Auto Create Draft PR
+
+on:
+  push:
+    branches: [development] # Runs after something is merged into development
+
+# Without these, GitHub refuses to create the pull request
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Full history, so development can be compared with main
+
+      # Skip if a release PR is already open (it picks up new commits by itself),
+      # or if no files differ (for example after merging main back into development)
+      - name: Check if a PR is needed
+        id: check
+        run: |
+          OPEN_PRS=$(gh pr list --base main --head development --json number --jq length)
+          if [ "$OPEN_PRS" = "0" ] && ! git diff --quiet origin/main...HEAD; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Only opens the PR. A person has to review and merge it.
+      - name: Create Pull Request
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          gh pr create \
+            --base main \
+            --head development \
+            --title "🚀 Release: Deploy to Production" \
+            --body "## Automatic release PR
+
+          This PR was created from the latest \`development\` changes.
+
+          ### Before merging
+          - [ ] The site works locally in both light and dark mode
+          - [ ] Click **Ready for review** to start the build
+          - [ ] The lint and build checks pass
+
+          **Merging this PR deploys the site to GitHub Pages.**" \
+            --draft
