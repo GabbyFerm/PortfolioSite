@@ -2,9 +2,9 @@ name: Lint and Type Check
 
 on:
   pull_request:
-    branches: [main, dev]
+    branches: [main, development]
   push:
-    branches: [dev]
+    branches: [development]
 
 jobs:
   lint:
