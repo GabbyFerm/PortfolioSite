@@ -171,7 +171,7 @@ export const projects: UnifiedProject[] = [
     shortDescription:
       'Full-stack platform connecting students with free homework help at libraries and youth centers across Sweden.',
     about:
-      'PluggKompis is a platform that connects students and parents with free homework help offered at libraries, youth centers, and study associations across Sweden. Built as a final course project together with Mohanad Al-Daghestani, the platform supports three distinct user roles — students, volunteers, and coordinators — each with their own dashboard and workflows. I was responsible for all UI/UX design in Figma, the complete React/TypeScript frontend, and contributed to the initial backend setup. Mohanad then took ownership of refactoring and expanding the backend as the frontend grew in complexity. The backend runs on Azure with a Supabase PostgreSQL database.',
+      'PluggKompis is a platform that connects students and parents with free homework help offered at libraries, youth centers, and study associations across Sweden. Built as a final course project together with Mohanad Al-Daghestani, the platform supports three distinct user roles — students, volunteers, and coordinators — each with their own dashboard and workflows. I was responsible for all UI/UX design in Figma, the complete React/TypeScript frontend, and contributed to the initial backend setup. Mohanad then took ownership of refactoring and expanding the backend as the frontend grew in complexity. The backend was deployed to Azure with a Supabase PostgreSQL database. The live demo is no longer running, but the code is on GitHub and the screens are shown below.',
     tags: [
       'React',
       'TypeScript',
@@ -195,7 +195,6 @@ export const projects: UnifiedProject[] = [
       'Backend built with ASP.NET Core, deployed to Azure with Supabase PostgreSQL',
     ],
     github: 'https://github.com/PluggKompis',
-    demo: 'https://pluggkompis-client.vercel.app',
     designGoals: [
       'Design role-specific dashboards that feel distinct but visually consistent',
       'Create a booking flow that is frictionless for younger students',
