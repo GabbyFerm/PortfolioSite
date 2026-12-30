@@ -13,7 +13,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: 'pages'
+  # One group per branch or PR, so a new run only cancels older runs of the same one
+  group: 'pages-${{ github.ref }}'
   cancel-in-progress: true
 
 jobs:
